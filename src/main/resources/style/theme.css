@@ -1,0 +1,222 @@
+
+.tab-pane .tab-header-background {
+    -fx-background-color: #ffffff;
+}
+
+.tab-pane .tab-header-area {
+    -fx-padding: 0 0 0 5;
+}
+
+.tab-pane .tab-content-area {
+    -fx-border-width: 0;
+    -fx-padding: 0;
+}
+
+#mainOperationsPane > .content {
+    -fx-border-width: 0;
+    -fx-padding: 0;
+}
+
+#sortingPaane {
+    -fx-border-width: 0 1 1 1;
+}
+
+.root {
+    -fx-base: #ffffff;
+    -fx-accent: #0093dd;
+    -fx-control-inner-background: #ffffff;
+    -fx-text-base-color: #333333;
+    -fx-focus-color: #0093dd;
+}
+
+.button {
+    -fx-background-color: #0093dd;
+    -fx-text-fill: white;
+    -fx-background-radius: 5;
+}
+
+.button:hover {
+    -fx-background-color: #0093dd;
+}
+
+
+.table-view {
+    -fx-background-color: transparent;
+    -fx-border-color: #e0e0e0;
+}
+
+
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: #eef7fc;
+    -fx-border-color: transparent transparent #e0e0e0 transparent;
+}
+
+.table-view .column-header .label {
+    -fx-font-weight: normal;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #eef7fc;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #0093dd;
+    -fx-table-cell-fill: white;
+}
+
+
+.tab-pane .tab-header-background {
+    -fx-background-color: #ffffff;
+}
+
+.tab:selected {
+    -fx-background-color: #0093dd;
+}
+
+.tab:selected .tab-label {
+    -fx-text-fill: white;
+}
+
+.titled-pane > .content {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #cccccc;
+    -fx-border-width: 0 1 1 1;
+}
+
+.titled-pane > .title {
+    -fx-background-color: #ffffff;
+    -fx-background-insets: 0;
+    -fx-border-color: #cccccc;
+    -fx-border-width: 1;
+}
+
+.titled-pane > .content > .vbox {
+    -fx-background-color: transparent;
+}
+
+.text-field {
+    -fx-background-color: #eef7fc;
+    -fx-background-radius: 5px;
+    -fx-border-radius: 5px;
+    -fx-border-color: #cccccc;
+    -fx-border-width: 1px;
+}
+
+.text-field:focused {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #0093dd;
+}
+
+.combo-box {
+    -fx-background-color: #eef7fc;
+    -fx-background-insets: 0;
+    -fx-border-color: #cccccc;
+    -fx-border-width: 1px;
+    -fx-border-radius: 3px;
+    -fx-background-radius: 3px;
+}
+
+.dialog-pane {
+    -fx-background-color: white;
+}
+
+.dialog-pane > .header-panel {
+    -fx-background-color: white;
+}
+
+
+.check-box {
+    -fx-padding: 1 0 1 0;
+}
+
+.check-box .box {
+    -fx-background-color: #eef7fc;
+    -fx-border-color: #cccccc;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+}
+
+
+.top-header {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #cccccc;
+    -fx-border-width: 0 0 1 0;
+}
+
+
+.transparent-menu {
+    -fx-background-color: transparent;
+}
+
+.sidebar-container {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #cccccc;
+    -fx-border-width: 1;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+}
+
+
+.filter-section {
+    -fx-padding: 10 0 10 20;
+}
+
+.main-tab-pane {
+    -fx-tab-pane-padding: 0;
+    -fx-padding: 5 0 0 0;
+}
+
+.full-width-button {
+    -fx-pref-height: 30px;
+}
+
+/* Auth screen */
+.login-card {
+    -fx-border-color: #cccccc;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-background-color: #ffffff;
+
+
+    -fx-min-width: 330px;
+    -fx-min-height: 370px;
+}
+
+
+.logo-view {
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 0);
+}
+
+
+.login-label {
+    -fx-font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-text-fill: #333333;
+}
+
+
+.login-input {
+    -fx-background-radius: 5px;
+    -fx-border-radius: 5px;
+    -fx-border-color: #dddddd;
+    -fx-background-color: #eef7fc; /* */
+}
+
+.login-input:focused {
+    -fx-border-color: #0096ff;
+    -fx-background-color: #ffffff;
+}
+
+
+.login-button {
+    -fx-background-color: #0096ff;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5px;
+    -fx-cursor: hand;
+}
+
+.login-button:hover {
+    -fx-background-color: #007acc;
+}

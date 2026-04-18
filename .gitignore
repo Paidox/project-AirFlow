@@ -1,0 +1,14 @@
+# Сборка Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+# Исключаем специфические настройки IDEA, если они есть
+out/
+
+# Система
+.DS_Store

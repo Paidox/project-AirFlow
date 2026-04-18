@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import javafx.collections.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+
+<BorderPane prefHeight="714.0" prefWidth="1000.0" stylesheets="@../style/theme.css" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="main.controller.MainController">
+    <top>
+        <HBox alignment="CENTER_LEFT" styleClass="top-header">
+            <MenuBar styleClass="transparent-menu">
+                <Menu mnemonicParsing="false" text="File">
+                    <Menu text="Save as">
+                        <MenuItem fx:id="saveFlights" onAction="#saveAs" text="Flights" userData="Flights"/>
+                        <MenuItem fx:id="saveTickets" onAction="#saveAs" text="Tickets" userData="Tickets"/>
+                    </Menu>
+                    <Menu text="Read from">
+                        <MenuItem fx:id="readFlights" onAction="#readFrom" text="Flights" userData="Flights"/>
+                        <MenuItem fx:id="readTickets" onAction="#readFrom" text="Tickets" userData="Tickets"/>
+                    </Menu>
+                    <MenuItem fx:id="reportMenuItem" onAction="#generateReport" text="Generate General Report" visible="false"/>
+                    <MenuItem mnemonicParsing="false" onAction="#close" text="Close"/>
+                </Menu>
+                <Menu text="Edit">
+                    <MenuItem mnemonicParsing="false" onAction="#addFlight" text="Add flight"/>
+                    <MenuItem mnemonicParsing="false" onAction="#addTicket" text="Add Ticket"/>
+                </Menu>
+                <Menu mnemonicParsing="false" text="Help">
+                    <MenuItem mnemonicParsing="false" onAction="#about" text="About"/>
+                </Menu>
+            </MenuBar>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <MenuBar styleClass="transparent-menu">
+                <HBox.margin>
+                    <Insets right="5.0"/>
+                </HBox.margin>
+                <Menu mnemonicParsing="false" text="Profile">
+                    <graphic>
+                        <ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
+                            <Image url="@../images/profile.png"/>
+                        </ImageView>
+                    </graphic>
+                    <MenuItem mnemonicParsing="false" onAction="#handleLogout" text="  Log Out  "/>
+                </Menu>
+            </MenuBar>
+        </HBox>
+    </top>
+
+    <left>
+        <AnchorPane>
+            <VBox spacing="10.0" styleClass="sidebar-container"
+                  AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="5.0"
+                  AnchorPane.rightAnchor="5.0" AnchorPane.topAnchor="5.0">
+
+                <TitledPane fx:id="mainOperationsPane" animated="false" collapsible="false" prefWidth="250.0" text="Operations">
+                    <VBox spacing="2.0" styleClass="transparent-menu">
+
+                        <TitledPane fx:id="searchPane" animated="false" focusTraversable="false" text="Search">
+                            <VBox>
+                                <TextField fx:id="search" onKeyTyped="#handleSearch" prefWidth="200.0"
+                                           promptText="Enter data for search "/>
+                            </VBox>
+                        </TitledPane>
+
+                        <TitledPane animated="false" text="Seats Filter" expanded="true">
+                            <VBox spacing="8.0" styleClass="filter-section">
+                                <CheckBox fx:id="seats1_5" text="1-5 seats" onAction="#checkFilter"/>
+                                <CheckBox fx:id="seats6_10" text="6-10 seats" onAction="#checkFilter"/>
+                                <CheckBox fx:id="seats11_15" text="11-15 seats" onAction="#checkFilter"/>
+                                <CheckBox fx:id="seats16_20" text="16-20 seats" onAction="#checkFilter"/>
+                                <CheckBox fx:id="seats21Plus" text="21 seats or more" onAction="#checkFilter"/>
+                            </VBox>
+                        </TitledPane>
+
+                        <TitledPane fx:id="sortingPaane" animated="false" focusTraversable="false" text="Sort">
+                            <VBox spacing="10.0">
+                                <ComboBox fx:id="operationsChoiceBox"
+                                          maxWidth="1.7976931348623157E308" onAction="#runOperation"
+                                          promptText="Choose operation">
+                                    <items>
+                                        <FXCollections fx:factory="observableArrayList">
+                                            <String fx:value="Sort by time and number"/>
+                                            <String fx:value="Sort ticket by airline and city"/>
+                                            <String fx:value="Sort flights by city and number"/>
+                                            <String fx:value="For each destination country find early flight"/>
+                                        </FXCollections>
+                                    </items>
+                                </ComboBox>
+                            </VBox>
+                        </TitledPane>
+
+                        <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false"
+                                onAction="#resetAll"
+                                styleClass="full-width-button"
+                                text="Reset">
+                            <VBox.margin>
+                                <Insets top="10.0" bottom="10.0" />
+                            </VBox.margin>
+                        </Button>
+                    </VBox>
+                </TitledPane>
+
+                <Region VBox.vgrow="ALWAYS"/>
+            </VBox>
+        </AnchorPane>
+    </left>
+
+    <center>
+        <TabPane fx:id="Tabs" styleClass="main-tab-pane" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
+            <Tab fx:id="flightsTable" text="Flights">
+                <AnchorPane>
+                    <TableView fx:id="flightTable" editable="true" AnchorPane.bottomAnchor="5.0"
+                               AnchorPane.leftAnchor="5.0" AnchorPane.rightAnchor="5.0" AnchorPane.topAnchor="0.0">
+                        <columns>
+                            <TableColumn fx:id="idColumn" sortable="false" prefWidth="40.0" text="Id"/>
+                            <TableColumn fx:id="city" sortable="false" prefWidth="120.0" text="City"/>
+                            <TableColumn fx:id="country" sortable="false" prefWidth="120.0" text="Country"/>
+                            <TableColumn fx:id="flightNumber" sortable="false" prefWidth="100.0" text="Number"/>
+                            <TableColumn fx:id="departureTime" sortable="false" prefWidth="100.0" text="Departure"/>
+                            <TableColumn fx:id="arrivalTime" sortable="false" prefWidth="100.0" text="Arrival"/>
+                            <TableColumn fx:id="freeSeatCount" sortable="false" prefWidth="70.0" text="Free seats"/>
+                            <TableColumn fx:id="airline" sortable="false" prefWidth="150.0" text="Airline"/>
+                        </columns>
+                        <columnResizePolicy>
+                            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                        </columnResizePolicy>
+                    </TableView>
+                </AnchorPane>
+            </Tab>
+
+            <Tab fx:id="ticketTable" text="Tickets">
+                <AnchorPane>
+                    <TableView fx:id="ticketsTable" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="5.0"
+                               AnchorPane.rightAnchor="5.0" AnchorPane.topAnchor="0.0">
+                        <columns>
+                            <TableColumn fx:id="flightId" sortable="false" prefWidth="70.0" text="Flight id"/>
+                            <TableColumn fx:id="passengerNameCol" sortable="false" prefWidth="150.0" text="Passenger Name"/>
+                            <TableColumn fx:id="flightNumberCol" sortable="false" prefWidth="120.0" text="Flight Number"/>
+                            <TableColumn fx:id="cityCol" sortable="false" prefWidth="140.0" text="City"/>
+                            <TableColumn fx:id="countryCol" sortable="false" prefWidth="140.0" text="Country"/>
+                            <TableColumn fx:id="airlineCol" sortable="false" prefWidth="140.0" text="Airline"/>
+                        </columns>
+                        <columnResizePolicy>
+                            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                        </columnResizePolicy>
+                    </TableView>
+                </AnchorPane>
+            </Tab>
+        </TabPane>
+    </center>
+</BorderPane>

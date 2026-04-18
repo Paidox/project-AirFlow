@@ -1,0 +1,14 @@
+===========================================
+        AIRFLOW: GENERAL REPORT            
+        Date: 2026-03-19T18:12:49.961561200
+===========================================
+
+TOTAL STATISTICS:
+- Total Flights: 9
+- Total Tickets Sold: 3
+
+MOST POPULAR DESTINATIONS:
+  * New York: 2 tickets
+  * Tokyo: 1 tickets
+
+===========================================
