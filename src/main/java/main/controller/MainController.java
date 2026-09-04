@@ -29,10 +29,10 @@ public class MainController
   private  final List<Flight> flights = Factory.createFlights();
 
   private  final List<Ticket> tickets = Factory.createTickets();
+
+  //Delegation pattern
   private final View view = new View();
-
   private final Service service = new Service();
-
   private final Input input = new Input();
 
   @FXML

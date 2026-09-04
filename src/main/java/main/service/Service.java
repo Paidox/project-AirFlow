@@ -20,37 +20,47 @@ import java.security.MessageDigest;
 
 public class Service 
 {
-  private final FlightRepository repository = new FlightText();
-  private final FlightRepository repository1 = new FlightBinary();
 
-  private final TicketRepository repository2 = new TicketText();
-  private final TicketRepository repository3 = new TicketBinary();
-
-  public void outputListBinFlight(List<Flight> flights, String fileName)
+  private FlightRepository getFlightRepository(String fileName)
   {
-    repository1.outputList(flights, fileName);
+    return fileName.endsWith(".bin") ? new FlightBinary() : new FlightText();
   }
 
-  public List<Flight> readListBinFlight(String fileName)
+  private TicketRepository getTicketRepository(String fileName)
   {
-    return repository1.readList(fileName);
+    return fileName.endsWith(".bin") ? new TicketBinary() : new TicketText();
   }
+  /*
+    private final FlightRepository repository = new FlightText();
+    private final FlightRepository repository1 = new FlightBinary();
+    private final TicketRepository repository2 = new TicketText();
+    private final TicketRepository repository3 = new TicketBinar);
 
-  public void outputListTextFlight(List<Flight> flights, String fileName)
-  {
-    repository.outputList(flights, fileName);
-  }
+    public void outputListBinFlight(List<Flight> flights, String fileName)
+    {
+      repository1.outputList(flights, fileName);
+    }
 
-  public List<Flight> readListTextFlight(List<Flight> flights, String fileName) {return repository.readList(fileName);}
+    public List<Flight> readListBinFlight(String fileName)
+    {
+      return repository1.readList(fileName);
+    }
 
-  public void outputListBinTicket(List<Ticket> tickets, String fileName) {repository3.outputList(tickets, fileName);}
+    public void outputListTextFlight(List<Flight> flights, String fileName)
+    {
+      repository.outputList(flights, fileName);
+    }
 
-  public List<Ticket> readListBinTicket(String fileName) {return repository3.readList(fileName);}
+    public List<Flight> readListTextFlight(List<Flight> flights, String fileName) {return repository.readList(fileName);}
 
-  public void outputListTextTicket(List<Ticket> tickets, String fileName) {repository2.outputList(tickets, fileName);}
+    public void outputListBinTicket(List<Ticket> tickets, String fileName) {repository3.outputList(tickets, fileName);}
 
-  public List<Ticket> readListTextTicket(List<Ticket> tickets, String fileName) {return repository2.readList(fileName);}
+    public List<Ticket> readListBinTicket(String fileName) {return repository3.readList(fileName);}
 
+    public void outputListTextTicket(List<Ticket> tickets, String fileName) {repository2.outputList(tickets, fileName);}
+
+    public List<Ticket> readListTextTicket(List<Ticket> tickets, String fileName) {return repository2.readList(fileName);}
+  */
   public int checkLoginAndPassword(List<User> users, String login, String pass)
   {
 
@@ -156,55 +166,27 @@ public class Service
 
   public void saveDataToFile(List<Flight> flights, List<Ticket> tickets, String fileName, String dataType)
   {
-    if (fileName.endsWith(".txt"))
+    if ("Flights".equalsIgnoreCase(dataType))
     {
-      if (dataType.equals("Flights"))
-      {
-        outputListTextFlight(flights, fileName);
-      }
-      else if (dataType.equals("Ticket"))
-      {
-        outputListTextTicket(tickets, fileName);
-      }
+      getFlightRepository(fileName).outputList(flights, fileName);
     }
-    else if (fileName.endsWith(".bin"))
+    else if ("Ticket".equalsIgnoreCase(dataType) || "Tickets".equalsIgnoreCase(dataType))
     {
-      if (dataType.equals("Flights"))
-      {
-        outputListBinFlight(flights, fileName);
-      }
-      else if (dataType.equals("Ticket"))
-      {
-        outputListBinTicket(tickets, fileName);
-      }
+      getTicketRepository(fileName).outputList(tickets, fileName);
     }
   }
 
   public void readDataFromFile(List<Flight> flights, List<Ticket> tickets, String fileName, String dataType)
   {
-    if (dataType.equals("Flights"))
+    if ("Flights".equalsIgnoreCase(dataType))
     {
       flights.clear();
-      if (fileName.endsWith(".txt"))
-      {
-        flights.addAll(readListTextFlight(flights, fileName));
-      }
-      else if (fileName.endsWith(".bin"))
-      {
-        flights.addAll(readListBinFlight(fileName));
-      }
+      flights.addAll(getFlightRepository(fileName).readList(fileName));
     }
-    else if (dataType.equals("Tickets"))
+    else if ("Tickets".equalsIgnoreCase(dataType) || "Ticket".equalsIgnoreCase(dataType))
     {
       tickets.clear();
-      if (fileName.endsWith(".txt"))
-      {
-        tickets.addAll(readListTextTicket(tickets, fileName));
-      }
-      else if (fileName.endsWith(".bin"))
-      {
-        tickets.addAll(readListBinTicket(fileName));
-      }
+      tickets.addAll(getTicketRepository(fileName).readList(fileName));
     }
   }
 

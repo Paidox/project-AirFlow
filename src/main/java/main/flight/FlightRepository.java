@@ -5,6 +5,7 @@ import main.repository.Repository;
 import java.nio.file.Path;
 import java.util.List;
 
+//Pattern strategy
 public interface FlightRepository extends Repository<Flight>
  {
   void outputList(List<Flight> flights, Path file);

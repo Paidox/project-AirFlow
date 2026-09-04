@@ -2,7 +2,7 @@ package main.repository;
 
 import java.nio.file.Path;
 import java.util.List;
-
+//Repository pattern
 public interface Repository<T> 
 {
   void outputList(List<T> t, Path file);
