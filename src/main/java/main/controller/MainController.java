@@ -11,6 +11,7 @@ import javafx.event.ActionEvent;
 import java.time.format.DateTimeFormatter;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -281,12 +282,9 @@ public class MainController
   }
 
   @FXML
-  public void about()
-  {
-    view.showText("About", """
-                -Всё списали? 
-                -Нет, не все!
-                """);
+  public void about() {
+
+    view.switchScene(Tabs, "/main/about.fxml", "About", 600, 500, true);
   }
 
   public void runOperation()
@@ -369,26 +367,8 @@ public class MainController
   }
 
   @FXML
-  public void handleLogout() {
-    try {
-      Stage stage = (Stage) Tabs.getScene().getWindow();
-
-      FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/main/login.fxml"));
-      Scene scene = new Scene(fxmlLoader.load(), 1000, 600);
-
-      stage.setResizable(false);
-      stage.getIcons().add(new Image(Objects.requireNonNull(getClass().getResourceAsStream("/images/logo.png"))));
-      stage.setTitle("AirFlow");
-
-      String stylesheet = Objects.requireNonNull(getClass().getResource("/style/theme.css")).toExternalForm();
-      scene.getStylesheets().add(stylesheet);
-
-      stage.setScene(scene);
-      stage.show();
-    }
-    catch (IOException e)
-    {
-      e.printStackTrace();
-    }
+  public void handleLogout()
+  {
+    view.switchScene(Tabs, "/main/login.fxml", "AirFlow", 1000, 600, false);
   }
 }

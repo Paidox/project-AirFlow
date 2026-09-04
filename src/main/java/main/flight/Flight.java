@@ -126,7 +126,8 @@ public class Flight implements Serializable,  Comparable<Flight>
     return this.flightNumber.compareTo(other.flightNumber);
   }
 
-  private long calculateDurationInMinutes(LocalDateTime dep, LocalDateTime arr) {
+  private long calculateDurationInMinutes(LocalDateTime dep, LocalDateTime arr)
+  {
     return ChronoUnit.MINUTES.between(dep, arr);
   }
 

@@ -38,7 +38,8 @@ public class LoginController
     loginButton.setOnAction(e -> login());
   }
 
-  private void login() {
+  private void login()
+  {
     String login = user.getText();
     String pass = password.getText();
 

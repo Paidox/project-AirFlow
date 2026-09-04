@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefHeight="450.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1">
+    <content>
+        <VBox spacing="15.0">
+            <children>
+                <Label text="About AirFlow">
+                    <font>
+                        <Font name="System Bold" size="24.0" />
+                    </font>
+                </Label>
+
+                <Label text="AirFlow is a modern flight management system. The program allows you to track flights, manage schedules, and manage tickets in real time." wrapText="true">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                </Label>
+
+                <Label text="Glossary">
+                    <font>
+                        <Font name="System Bold" size="24.0" />
+                    </font>
+                </Label>
+
+                <Label text="Flight – a scheduled trip between two airports at a specific time&#10;Schedule – a timetable of all regular flights within the system&#10;Ticket – a document confirming a passenger's right to a seat on an aircraft&#10;Control Panel – a section of the program for managing the database and editing flights&#10;Filtering – the process of selecting flights based on specific criteria such as date or city&#10;Destination – the arrival point where the aircraft is heading&#10;Logout – the process of ending a user session and exiting the system&#10;Side Panel – a lateral interface element for quick navigation and access to filters&#10;Toolbar – a top panel containing tools for quickly deleting or adding records&#10;Search Bar – a text field for instantaneous flight searches by number or keyword&#10;Carrier – the airline company that operates the specific flight and provides the service&#10;Terminal – a specific building or zone at the airport where passengers board and disembark&#10;Departure – the process or specific time of an aircraft leaving the starting airport&#10;Gate – the designated area in the terminal where passengers wait to board their flight" wrapText="true">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                </Label>
+
+                <Label text="F.A.Q.">
+                    <font>
+                        <Font name="System Bold" size="18.0" />
+                    </font>
+                </Label>
+
+                <TitledPane animated="true" expanded="false" text="How to Add flight">
+                    <content>
+                        <VBox spacing="10.0">
+                            <children>
+                                <Label text="1. Select 'Edit'." />
+                                <Label text="2. Click the 'Add flight' button." />
+                                <Label text="3. Fill in the details: flight number, destination, etc." />
+                                <Label text="4. Click 'OK'." />
+                            </children>
+                        </VBox>
+                    </content>
+                </TitledPane>
+
+                <TitledPane animated="true"  expanded="false" text="How to Remove flight">
+                    <content>
+                        <VBox spacing="10.0">
+                            <children>
+                                <Label text="1. Select the required flight from the general table." />
+                                <Label text="2. Right-click or click the 'Delete' button on the toolbar." />
+                                <Label text="3. Confirm the action in the window that appears." />
+                            </children>
+                        </VBox>
+                    </content>
+                </TitledPane>
+
+                <TitledPane animated="true" expanded="false" text="How to search/filter flights and tickets">
+                    <content>
+                        <VBox spacing="10.0">
+                            <children>
+                                <Label text="1. Use the navigation panel on the left to select the desired category." />
+                                <Label text="2. Enter keywords into the search field to find specific flights or tickets." />
+                                <Label text="3. Use the filter checkboxes and dropdowns in the side panel to narrow down results." />
+                                <Label text="4. The data in the main table will be updated automatically based on your criteria." />
+                            </children>
+                        </VBox>
+                    </content>
+                </TitledPane>
+
+                <TitledPane animated="true" expanded="false" text="How to Save changes">
+                    <content>
+                        <VBox spacing="10.0">
+                            <children>
+                                <Label text="1. After editing the data, click the 'Save' or 'Update' button." />
+                                <Label text="2. Wait for a notification confirming the successful save." />
+                                <Label text="3. If the data is entered incorrectly, the system will highlight the errors in red." />
+                            </children>
+                        </VBox>
+                    </content>
+                </TitledPane>
+
+                <TitledPane animated="true" expanded="false" text="How to Log out">
+                    <content>
+                        <VBox spacing="10.0">
+                            <children>
+                                <Label text="1. Find the 'Logout' button in the main menu or in the corner of the screen." />
+                                <Label text="2. Confirm the logout if a prompt appears." />
+                                <Label text="3. You will be redirected to the login screen to ensure your data security." />
+                            </children>
+                        </VBox>
+                    </content>
+                </TitledPane>
+
+                <VBox spacing="10.0">
+                    <children>
+                        <Label text="Contact us">
+                            <font>
+                                <Font name="System Bold" size="18.0" />
+                            </font>
+                        </Label>
+                        <VBox spacing="5.0">
+                            <padding>
+                                <Insets left="10.0" />
+                            </padding>
+                            <children>
+                                <Label text="Email: Airflowcompany@gmail.com" />
+                                <Label text="Phone number: +380667543301" />
+                                <Label text="Hotline: 0512-33-55-66" />
+                            </children>
+                        </VBox>
+                    </children>
+                </VBox>
+
+            </children>
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+        </VBox>
+    </content>
+</ScrollPane>

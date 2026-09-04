@@ -53,6 +53,10 @@ public class Service
 
   public int checkLoginAndPassword(List<User> users, String login, String pass)
   {
+
+    boolean loginFound = false;
+    boolean passFound = false;
+
     for (User u : users)
     {
       boolean loginMatches = u.getLogin().equals(login);
@@ -62,19 +66,25 @@ public class Service
       {
         return 0;
       }
-      else if (!loginMatches && !passwordMatches)
+      else if (loginMatches)
       {
-        return 3;
+        loginFound = true;
       }
-      else if (!loginMatches)
+      else if (passwordMatches)
       {
-        return 1;
-      }
-      else
-      {
-        return 2;
+        passFound = true;
       }
     }
+
+    if (!loginFound  && !passFound)
+    {
+      return 3;
+    }
+    else if (!passFound)
+    {
+      return 2;
+    }
+
     return 1;
   }
 
@@ -126,7 +136,6 @@ public class Service
 
     return removed;
   }
-
 
   public boolean removeTicket(List<Ticket> tickets, List<Flight> flights, Ticket selectedTicket)
   {
